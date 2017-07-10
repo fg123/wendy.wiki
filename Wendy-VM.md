@@ -8,6 +8,7 @@ WendyVM's bytecode stream begins with a header before the first bytecode instruc
 
 A list of bytecode instructions can be found at [codegen.h](https://github.com/fg123/wendy/blob/master/headers/codegen.h#L11).
 Memory register is referenced by `$MR`.
+Data register is referenced by `$DR`.
 
      =============================================================================
      DATA TYPE     | DATA (BYTE[s] USED)
@@ -170,7 +171,77 @@ Memory register is referenced by `$MR`.
 
 20. **`ljmp [ADDRESS] [STRING]`**
 
+    Given the identifier of the internal loop counter, jump to the given address if the internal loop counter has completed the loop.
 
+21. **`lbind [STRING] [STRING]`**
 
+    Given the first identifier (the user defined variable) and the second identifier (the internal loop counter), sets the user defined 
+    variable to the corresponding item in the collection as referenced by the internal loop counter.
 
-    
+22. **`inc`**
+
+    Takes the Number token at `$MR` and adds 1 to it.
+
+23. **`dec`**
+
+    Takes the Number token at `$MR` and subtracts 1 from it.
+
+24. **`nthptr`**
+
+    Given a List reference at `$MR`, pops a Number token `n` from the top of the stack, finds the address of the nth element of the List, then
+    stores that address in `$MR`.
+
+25. **`memptr`**
+
+    Given a Struct/Struct Instance reference at `$MR` `struct`, pops a Identifier token `member` from the top of the stack, finds the address of the value of
+    `struct.member` and stores that address in `$MR`.
+
+26. **`assert [TOKTYPE] [STRING]`**
+
+    Prints the given string as an error message if the token at `$MR` does not match the type of the given token type.
+
+27. **`mptr`**
+
+    Given a token `t` at `$MR`, takes the number value of `t` and stores it to `$MR`.
+
+28. **`din`**
+
+    Stores the data of the element on the top of the stack into `$DR`.
+
+29. **`dout`**
+
+    Replaces the data of the element on the top of the stack with the data in `$DR`.
+
+30. **`closur`**
+
+    Creates a closure frame, saves it in the closure stack, then pushes a `CLOSURE` token to the top of the stack.
+
+31. **`rbin [OPTOKEN]`** 
+
+    Same thing as `bin`, except performs the operation `b OP a` instead of `a OP b`
+
+32. **`rbw [STRING]`**
+
+    Requests 1 block of memory, binds the identifier given to that address space, then writes the data at the top of the stack into the
+    requested memory location. Same as:
+    ```
+    req 1
+    bind [STRING]
+    write
+    ```
+
+33. **`chtype [TOKTYPE]`**
+
+    Takes the top element of the stack, and changes the token type.
+
+34. **`halt`**
+
+    Ends the program.
+
+35. **`src [NUMBER]`**
+
+    Sets the source line counter so that error messages displayed will show the correct source line.
+
+36. **`badr [ADDRESS]`**
+
+    Sets the base address for any jump instructions.

@@ -132,5 +132,19 @@ Statements can be classified into three primary groups:
     input IDENTIFIER
     ```
 
+* **@** Statement
 
+    Prints the next expression but without appending a NEWLINE character.
+    ```
+    @EXPRESSION
+    ```
+
+* **RET** Statement
+
+    Returns a value to the caller of the function.
+    ```
+    ret EXPRESSION
+    ```
+
+    
     

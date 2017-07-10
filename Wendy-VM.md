@@ -1,17 +1,13 @@
-A list of bytecode instructions can be found at [codegen.h](https://github.com/fg123/wendy/blob/master/headers/codegen.h#L11).
+WendyVM runs on a stack based operation system, backed by the Wendy Memory Model. The VM keeps track of two memory registers, a data register, and a base address (used for imported files). 
 
-     WendyVM ByteCode supports operations on Tokens, which is a unit of memory
-       represented by the same type as token. Each unit of memory has an address,
-       which is an unsigned integer.
-     WendyVM runs on a stack based operation system and provides operations in the 
-       following table.
-     Each bytecode file begins with a header before the first bytecode
-       instruction. The header:
+WendyVM's bytecode stream begins with a header before the first bytecode instruction. The header is the null terminated string: `WendyVM Bytecode`.
+
      =============================================================================
      WendyVM Bytecode (17 bytes, null terminated)
      =============================================================================
-    
-     VM Registers: $MR -> Memory Pointer Register
+
+A list of bytecode instructions can be found at [codegen.h](https://github.com/fg123/wendy/blob/master/headers/codegen.h#L11).
+
      =============================================================================
      DATA TYPE     | DATA (BYTE[s] USED)
      =============================================================================

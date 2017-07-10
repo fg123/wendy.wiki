@@ -1,5 +1,3 @@
-# Welcome to the WendyScript wiki!
-
 ## Useful Links
 Basic tutorial can be found at: [felixguo.me/wendy](http://felixguo.me/wendy/)
 

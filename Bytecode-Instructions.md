@@ -1,4 +1,4 @@
-A list of bytecode instructions can be found at (codegen.h)[https://github.com/fg123/wendy/blob/master/headers/codegen.h#L11].
+A list of bytecode instructions can be found at [codegen.h](https://github.com/fg123/wendy/blob/master/headers/codegen.h#L11).
 
      WendyVM ByteCode supports operations on Tokens, which is a unit of memory
        represented by the same type as token. Each unit of memory has an address,

@@ -87,90 +87,90 @@ Memory register is referenced by `$MR`.
      0x23 | SRC    | [int32]   | store the src line number
      0x24 | BADR   | [int32]   | change the base address by the value given
 
-1. `push [TOKEN]`
+1. **`push [TOKEN]`**
     
     Pushes the token to the top of the stack.
 
-2. `pop` 
+2. **`pop`**
     
     Removes the top-most token from the stack.
 
-3. `bin [OPTOKEN]` 
+3. **`bin [OPTOKEN]`**
     
     Pops the top two tokens, top-most being `b` and second top-most being `a`, and pushes the result of 
     the binary operation `a OP b` to the stack.
 
-4. `una [OPTOKEN]`
+4. **`una [OPTOKEN]`**
 
     Pops the top token and pushes the result of the unary operation `OP a` to the stack.
 
-5. `call`
+5. **`call`**
 
     Pops the top token (expected to be a FUNCTION token), shifts the instruction pointer to the address pointed to by the FUNCTION token, 
     and creates a new call stack frame, saving the address of the next instruction in the stack frame.
 
-6. `ret`
+6. **`ret`**
 
     Moves the instruction pointer to the last saved return address from `call` and removes the top-most call stack frame.
 
-7. `bind [STRING]`
+7. **`bind [STRING]`**
 
     Adds an entry in the current call stack frame, associating the string given to the memory address in the memory address register.
 
-8. `req [NUMBER]`
+8. **`req [NUMBER]`**
 
     Requests NUMBER blocks of memory, and stores the address to the first block in the memory address register.
 
-9. `where [STRING]`
+9. **`where [STRING]`**
 
     Opposite of `bind`, looks up the given string in the current stack frame, as well as the global (main) stack frame, and stores the
     address bound to the identifier in the memory register.
 
-10. `out`
+10. **`out`**
 
     Pops the top most token and prints it's contents to the screen.
 
-11. `outl` 
+11. **`outl`**
 
     Pops the top most token and prints it's contents to the screen without appending a `newline` character.
 
-12. `in`
+12. **`in`**
 
     Prompts for user input, then stores the inputted value in the memory at memory address in `$MR`.
 
-13. `plist [NUMBER]`
+13. **`plist [NUMBER]`**
 
     Pops the top n elements of the stack `i1, i2, ..., in` where `i1` is the top of the stack, and stores it in locations `$MR - n - 1, ..., $MR`. 
     Pushes a new LIST token to the top of the stack, where its data references $MR. 
 
-14. `read`
+14. **`read`**
 
     Takes the token at memory address `$MR` and pushes it to the top of the stack.
 
-15. `write`
+15. **`write`**
 
     Pops the top most token and moves it to the memory address `$MR`.
 
-16. `jmp [ADDRESS]` 
+16. **`jmp [ADDRESS]`**
 
     Sets the instruction pointer to the given address. 
 
-17. `jif [ADDRESS]`
+17. **`jif [ADDRESS]`**
 
     Pops the top most token. If the token is `false`, sets the instruction pointer to the given address.
 
-18. `frm`
+18. **`frm`**
 
     Creates a local scope by pushing a new, local stack frame. This stack frame will pop with the function frame if
     returned, but will otherwise behave the same as a regular stack frame.
 
-19. `end`
+19. **`end`**
 
     Ends a local scope by popping a local stack frame.
 
-20. `ljmp [ADDRESS] [STRING]`
+20. **`ljmp [ADDRESS] [STRING]`**
 
-        
+
 
 
     

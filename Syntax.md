@@ -39,15 +39,15 @@ Grammar is parsed via a right-recursive descent parser into an abstract syntax t
 * Unary Expression
 * Call Expression
 
-Function call in the form of `IDENTIFIER(arg, ...)`.
+    Function call in the form of `IDENTIFIER(arg, ...)`.
 
 * List Expression
 
-Generated from a List Literal
+    Generated from a List Literal
 
 * Function Expression
 
-Either generated from a Lambda Literal or from a function identifier bind:
+    Either generated from a Lambda Literal or from a function identifier bind:
     ```
     let fn => (IDENTIFIER, ...) STATEMENT // which is equivalent to
     let fn = #:(IDENTIFIER, ...) STATEMENT

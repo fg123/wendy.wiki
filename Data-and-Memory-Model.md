@@ -78,11 +78,11 @@ let add10 = makeadd(10)
 add10(20)
 ```
 When the function `makeadd(10)` is called, the local variable `adder` is assigned the value `10`. When the local function `#:(addend)...` is created, 
-a closure is created containing the mapping `adder -> 10` and is stored with the function. Since the function is lazy-evaluated, when the `makeadd` function returns
+a closure is created containing the mapping `adder -> 10` and is stored with the function. Since the function is lazy-evaluated, when the `makeadd` function returns,
 the reference to `adder` is lost. When `add10(20)` is finally called, upon entering the execution scope of the function, the closure mapping is unwrapped, thereby
-creating a reference `adder -> 10` in the stack frame of the function. This means that returning `adder + addend` will not throw an error when `adder` cannot be found. 
+creating a reference `adder -> 10` in the stack frame of the function. This means that returning `adder + addend` will not throw an error (since without the closure, `adder` cannot be found). 
 
-Since closures are individual to calls to the function, suppose we added this:
+Since closures are unique to seperate calls to the same parent function, suppose we added this:
 ```
 let add20 = makeadd(20)
 add20(20)

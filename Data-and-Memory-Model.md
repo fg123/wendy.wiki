@@ -12,7 +12,7 @@ The memory module consists of three primary parts:
 
 ## Generic Memory
 
-Generic memory is split up into two locations. The last 128 tokens in the generic memory space is assigned to be the operational stack of the VM. `push, `pop`, etc, instructions of the VM operate within this memory space.
+Generic memory is split up into two locations. The last 128 tokens in the generic memory space is assigned to be the operational stack of the VM. `push`, `pop`, etc, instructions of the VM operate within this memory space.
 
 The rest of the tokens are used in a heap manner. The VM requests memory blocks and are granted based on availability. VM memory addresses directly correspond to the index in this memory space. When the memory is full and the module cannot find empty spaces, a simple mark and sweep garbage collection will occur, clearing up any unused blocks. If even after GC, no available blocks are found, an out of memory error will be thrown.
 
@@ -64,5 +64,29 @@ INDEX   IDENTIFIER      ADDRESS     STACKPTR    FRAMEPTR
 ```
 Memory is not cleared upon the return of a function, since future changes to the stack will overwrite existing data.
 
+## Closure Stack
+The closure stack stores references to lists of stack entries created during the creation of a function. When a function is created, 
+it is stored both with the address to the first instruction, as well as a pointer to one of these lists. 
 
+These lists represent the state of 
+all variables excluding globals when the function was created. When the function is called, the variables in the closure are pushed onto the
+call stack in an "invisible" frame one above the function's operating frame. Therefore, a function can access local variables declared in it's parent
+scope even after the parent scope has gone out of scope. This operation works very similarly to Javascript Closures. Consider this code:
+```
+let makeadd => (adder) #:(addend) adder + addend
+let add10 = makeadd(10)
+add10(20)
+```
+When the function `makeadd(10)` is called, the local variable `adder` is assigned the value `10`. When the local function `#:(addend)...` is created, 
+a closure is created containing the mapping `adder -> 10` and is stored with the function. Since the function is lazy-evaluated, when the `makeadd` function returns
+the reference to `adder` is lost. When `add10(20)` is finally called, upon entering the execution scope of the function, the closure mapping is unwrapped, thereby
+creating a reference `adder -> 10` in the stack frame of the function. This means that returning `adder + addend` will not throw an error when `adder` cannot be found. 
+
+Since closures are individual to calls to the function, suppose we added this:
+```
+let add20 = makeadd(20)
+add20(20)
+```
+A different closure will be created when the local function `#:(addend)...` is created for the second time, this time mapping `adder -> 20` in the closure.
+This in turn means that invoking `add20(20)` will return `40`.
 

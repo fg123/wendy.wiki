@@ -25,7 +25,7 @@ Expression grammar is defined in [ast.h](https://github.com/fg123/wendy/blob/mas
 Grammar is parsed via a right-recursive descent parser into an abstract syntax tree. 
 
 [ast.c](https://github.com/fg123/wendy/blob/master/src/ast.c#L37) shows the different types of expressions.
-* Literal Expression (Primary Expression)
+* **Literal Expression** (Primary Expression)
     ```
     "Hello"                         // String Literal
     10.23                           // Number Literal
@@ -35,17 +35,17 @@ Grammar is parsed via a right-recursive descent parser into an abstract syntax t
     ( EXPRESSION )                  // Parenthesized Expression
     #: (IDENTIFIER, ...) STATEMENT  // Lambda Literal (generates a Function Expression) 
     ```
-* Binary Expression
-* Unary Expression
-* Call Expression
+* **Binary Expression**
+* **Unary Expression**
+* **Call Expression**
 
     Function call in the form of `IDENTIFIER(arg, ...)`.
 
-* List Expression
+* **List Expression**
 
     Generated from a List Literal
 
-* Function Expression
+* **Function Expression**
 
     Either generated from a Lambda Literal or from a function identifier bind:
     ```

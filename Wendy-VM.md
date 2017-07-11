@@ -31,7 +31,7 @@ More information regarding the data model and memory model can be found in the M
 
 5. **`call`**
 
-    Pops the top token (expected to be a FUNCTION token), shifts the instruction pointer to the address pointed to by the FUNCTION token, 
+    Pops the top token (expected to be a `FUNCTION` token), shifts the instruction pointer to the address pointed to by the `FUNCTION` token, 
     and creates a new call stack frame, saving the address of the next instruction in the stack frame.
 
 6. **`ret`**

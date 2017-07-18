@@ -165,7 +165,3 @@ More information regarding the data model and memory model can be found in the M
 35. **`src [NUMBER]`**
 
     Sets the source line counter so that error messages displayed will show the correct source line.
-
-36. **`badr [ADDRESS]`**
-
-    Sets the base address for any jump instructions.

@@ -169,3 +169,7 @@ More information regarding the data model and memory model can be found in the M
 36. **`native [NUMBER] [STRING]`**
 
     Binds to the native function given.
+
+37. **`import [STRING]`**
+
+    Tags the bytecode with what libraries were imported. If another file imports this bytecode, it will also know which ones were imported. 

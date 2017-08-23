@@ -113,7 +113,6 @@ Statements can be classified into three primary groups:
     Defines a Structure to create Objects
     ```
     struct IDENTIFIER => (INSTANCE_MEMBER, ...) [STATIC_MEMBER, ...]
-    struct IDENTIFIER:PARENT_IDENTIFIER => (INSTANCE_MEMBER, ...) [STATIC_MEMBER, ...]
     ```
 
 * **INC** Statement

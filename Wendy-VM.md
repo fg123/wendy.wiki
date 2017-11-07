@@ -12,7 +12,7 @@ Data register is referenced by `$DR`.
 
 More information regarding the data model and memory model can be found in the Memory Model wiki page.
  
-1. **`push [TOKEN]`**
+1. **`push [DATA]`**
     
     Pushes the token to the top of the stack.
 
@@ -20,12 +20,12 @@ More information regarding the data model and memory model can be found in the M
     
     Removes the top-most token from the stack.
 
-3. **`bin [OPTOKEN]`**
+3. **`bin [OPERATOR]`**
     
     Pops the top two tokens, top-most being `b` and second top-most being `a`, and pushes the result of 
     the binary operation `a OP b` to the stack.
 
-4. **`una [OPTOKEN]`**
+4. **`una [OPERATOR]`**
 
     Pops the top token and pushes the result of the unary operation `OP a` to the stack.
 
@@ -115,14 +115,14 @@ More information regarding the data model and memory model can be found in the M
     Given a List reference at `$MR`, pops a Number token `n` from the top of the stack, finds the address of the nth element of the List, then
     stores that address in `$MR`.
 
-25. **`memptr`**
+25. **`memptr [STRING]`**
 
-    Given a Struct/Struct Instance reference at `$MR` `struct`, pops a Identifier token `member` from the top of the stack, finds the address of the value of
+    Given a Struct/Struct Instance reference at `$MR` `struct`, finds the address of the value of
     `struct.member` and stores that address in `$MR`.
 
-26. **`assert [TOKTYPE] [STRING]`**
+26. **`assert [DATA TYPE] [STRING]`**
 
-    Prints the given string as an error message if the token at `$MR` does not match the type of the given token type.
+    Prints the given string as an error message if the data type at `$MR` does not match the type of the given token type.
 
 27. **`mptr`**
 
@@ -140,7 +140,7 @@ More information regarding the data model and memory model can be found in the M
 
     Creates a closure frame, saves it in the closure stack, then pushes a `CLOSURE` token to the top of the stack.
 
-31. **`rbin [OPTOKEN]`** 
+31. **`rbin [OPERATOR]`** 
 
     Same thing as `bin`, except performs the operation `b OP a` instead of `a OP b`
 
@@ -154,9 +154,9 @@ More information regarding the data model and memory model can be found in the M
     write
     ```
 
-33. **`chtype [TOKTYPE]`**
+33. **`chtype [DATA TYPE]`**
 
-    Takes the top element of the stack, and changes the token type.
+    Takes the top element of the stack, and changes the data type.
 
 34. **`halt`**
 

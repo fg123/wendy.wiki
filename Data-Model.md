@@ -1,10 +1,10 @@
 This document details how different types of datas and objects are represented in WendyVM memory.
 
 ## Primitives
-Primitives such as Strings, Numbers, Booleans, `none` are stored as a single token in the memory. 
+Primitives such as Strings, Numbers, Booleans, `none` are stored as a single data entry in the memory. 
 
 ## Range
-A range object is also stored as a single token with the type `RANGE`. The bounds of the range object is actually stored in the string component of the token data, two numbers separated by a `|`, in this format: `%d|%d`. Methods to extract each component can be found in [token.c](https://github.com/fg123/wendy/blob/master/src/token.c#L61).
+A range object is also stored as a single data entry with the type `RANGE`. The bounds of the range object is actually stored in the string component of the data value, two numbers separated by a `|`, in this format: `%d|%d`. Methods to extract each component can be found in `data.c`.
 
 ## List
 A list object is a reference to a `LIST_HEADER` object, after which are the actual contents of the list. The list header stores the length of the list. Suppose we had this code:
@@ -13,7 +13,7 @@ let a = [10, 20, 30]
 ```
 The call stack would have the mapping `a -> 5`, where the `LIST` object is stored at address 5. This is an example of how the memory could look:
 ```
-ADDRESS     TOKEN_TYPE      DATA
+ADDRESS     DATA_TYPE       VALUE
 ================================
 ...
 5           LIST            8       <- points to LIST_HEADER
@@ -32,7 +32,7 @@ let b = a
 ```
 The callstack would have the mapping `a -> 5` and `b -> 13`, but both `a` and `b` would point to the same list:
 ```
-ADDRESS     TOKEN_TYPE      DATA
+ADDRESS     DATA_TYPE       VALUE
 ================================
 ...
 5           LIST            8       <- points to LIST_HEADER
@@ -47,7 +47,7 @@ ADDRESS     TOKEN_TYPE      DATA
 ```
 However, if we wrote `let b = ~a` instead, then:
 ```
-ADDRESS     TOKEN_TYPE      DATA
+ADDRESS     DATA_TYPE       VALUE
 ================================
 ...
 5           LIST            8       <- points to LIST_HEADER
@@ -73,7 +73,7 @@ function, and the `CLOSURE` stores the index of the corresponding closure in the
 let makeadd => (adder) #:(addend) adder + addend
 ```
 ```
-ADDRESS     TOKEN_TYPE      DATA
+ADDRESS     DATA_TYPE       VALUE
 ================================
 ...
 5           FUNCTION        8       <- makeadd function (points to ADDRESS)
@@ -96,7 +96,7 @@ struct position => (x, y) [print]
 ```
 A structure prototype would be setup in memory that looks like this:
 ```
-ADDRESS     TOKEN_TYPE          DATA
+ADDRESS     DATA_TYPE       VALUE
 ===========================================
 ...
 5           STRUCT_METADATA     8           <- size of metadata
@@ -133,7 +133,7 @@ let a = position(10, 20)
 ```
 A bare bones instance is created:
 ```
-ADDRESS     TOKEN_TYPE              DATA
+ADDRESS     DATA_TYPE               VALUE
 ========================================
 ...
 20          STRUCT_INSTANCE_HEAD    4       <- size of instance
@@ -147,7 +147,7 @@ ADDRESS     TOKEN_TYPE              DATA
 A reference to this bare bones instance is bound to `this` upon entering the `init` function. The default
 `init` is run above, assigning the corresponding values:
 ```
-ADDRESS     TOKEN_TYPE              DATA
+ADDRESS     DATA_TYPE               VALUE
 ========================================
 ...
 20          STRUCT_INSTANCE_HEAD    4       <- size of instance

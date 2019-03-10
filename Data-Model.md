@@ -150,7 +150,7 @@ A reference to this bare bones instance is bound to `this` upon entering the `in
 ADDRESS     DATA_TYPE               VALUE
 ========================================
 ...
-20          STRUCT_INSTANCE_HEAD    4       <- size of instance
+20          STRUCT_INSTANCE_HEAD    3       <- size of instance
 21          STRUCT_METADATA         5       <- points to prototype of structure
 22          NUMBER                  10      <- refers to first instance member (x)
 23          NUMBER                  20      <- second instance member (y)    
